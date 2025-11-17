@@ -30,16 +30,21 @@ class Record:
         self.phones.append(Phone(phone))
 
     def remove_phone(self, phone: str):
-        self.phones = [parameters for parameters in self.phones if parameters.value != phone]
+        phone_value = self.find_phone(phone)
+        if phone_value:
+            self.phones.remove(phone_value)
+        else:
+            raise ValueError("Номер телефону не знайдено")
 
     def edit_phone(self, phone_old: str, phone_new: str):
-        found = False
-        for p in self.phones:
-            if p.value == phone_old:
-                p.value = phone_new
-                found = True
-        if not found:
+        phone = self.find_phone(phone_old)
+        if not phone:
             raise ValueError("Номер телефону не знайдено")
+
+        new_phone_value = Phone(phone_new)
+
+        index = self.phones.index(phone)
+        self.phones[index] = new_phone_value
 
     def find_phone(self, phone: str):
         for p in self.phones:
@@ -63,3 +68,4 @@ class AddressBook(UserDict):
 	
     def __str__(self):
         return '\n'.join(str(record) for record in self.data.values())  
+
